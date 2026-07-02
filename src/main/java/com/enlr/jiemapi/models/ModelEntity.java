@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 
 @Getter
 @Setter
-public abstract class ModelEntity {
+public abstract class ModelEntity<T> {
     private String id;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;

@@ -5,7 +5,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class User extends ModelEntity {
+public class User extends ModelEntity<User> {
     private String username;
     private String email;
     private String password;

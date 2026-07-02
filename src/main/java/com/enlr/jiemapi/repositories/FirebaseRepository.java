@@ -2,7 +2,6 @@ package com.enlr.jiemapi.repositories;
 
 import com.enlr.jiemapi.models.ModelEntity;
 import com.enlr.jiemapi.util.query.SortDirection;
-import com.google.api.core.ApiFuture;
 import com.google.cloud.firestore.*;
 
 import java.util.ArrayList;
@@ -105,5 +104,17 @@ public class FirebaseRepository<T extends ModelEntity<T>> implements IRepository
             System.out.println("Error finding entities by field: " + e.getMessage());
             throw new RuntimeException(e);
         }
+    }
+
+    public boolean existsById(String id){
+        try {
+            DocumentReference docRef = db.collection(collectionName).document(id);
+            if(docRef.get().get().exists()) {
+                return true;
+            }
+        } catch (Exception e) {
+            System.out.println("Error checking if entity exists by ID: " + e.getMessage());
+        }
+        return false;
     }
 }
